@@ -434,6 +434,7 @@ void MainComponent::parentHierarchyChanged()
             renderingEngines = peer->getAvailableRenderingEngines();
 
         renderingEngines.add ("OpenGL Renderer");
+        renderingEngines.add ("WebGPU Renderer");
 
         currentRenderingEngineIdx = renderingEngines.indexOf (previousRenderingEngine);
 
@@ -452,16 +453,26 @@ void MainComponent::parentHierarchyChanged()
 
 void MainComponent::updateRenderingEngine (int renderingEngineIndex)
 {
-    if (renderingEngineIndex == (renderingEngines.size() - 1))
+    if (renderingEngineIndex == (renderingEngines.size() - 2))
     {
         if (isShowingHeavyweightDemo)
             return;
 
+        webGPUContext.detach();
         openGLContext.attachTo (*getTopLevelComponent());
+    }
+    else if (renderingEngineIndex == (renderingEngines.size() - 1))
+    {
+        if (isShowingHeavyweightDemo)
+            return;
+
+        openGLContext.detach();
+        webGPUContext.attachTo (*getTopLevelComponent());
     }
     else
     {
         openGLContext.detach();
+        webGPUContext.detach();
 
         if (peer != nullptr)
             peer->setCurrentRenderingEngine (renderingEngineIndex);

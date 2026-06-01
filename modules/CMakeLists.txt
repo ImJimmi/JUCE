@@ -41,3 +41,16 @@ juce_add_modules(
     juce_osc
     juce_product_unlocking
     juce_video)
+
+option(JUCE_ENABLE_WEBGPU "Enable the WebGPU module?" ON)
+if(JUCE_ENABLE_WEBGPU)
+    juce_add_modules(INSTALL_PATH "include/JUCE-${JUCE_VERSION}/modules" juce_webgpu)
+
+    set(WEBGPU_BACKEND WGPU CACHE STRING "Use WGPU backend over Dawn?")
+    add_subdirectory(juce_webgpu/WebGPU-distribution SYSTEM)
+
+    target_link_libraries(juce_webgpu
+    INTERFACE
+        webgpu
+    )
+endif()

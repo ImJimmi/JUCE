@@ -60,6 +60,7 @@ private:
     SharedResourcePointer<TooltipWindow> tooltipWindow;
 
     OpenGLContext openGLContext;
+    WebGPUContext webGPUContext;
     ComponentPeer* peer = nullptr;
     StringArray renderingEngines;
     int currentRenderingEngineIdx = -1;
